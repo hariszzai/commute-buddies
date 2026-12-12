@@ -9,8 +9,9 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
-    # SQLite by default, switchable to PostgreSQL + PostGIS via env var
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./commute_buddies.db")
+    # SQLite by default (use /tmp on Vercel since deployment fs is read-only), switchable to PostgreSQL via env var
+    _default_db: str = "sqlite:////tmp/commute_buddies.db" if os.getenv("VERCEL") else "sqlite:///./commute_buddies.db"
+    DATABASE_URL: str = os.getenv("DATABASE_URL", _default_db)
     
     # Routing Service
     OSRM_BASE_URL: str = os.getenv("OSRM_BASE_URL", "https://router.project-osrm.org")
