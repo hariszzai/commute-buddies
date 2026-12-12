@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"name": "Commute Buddies (Root)",
+			"path": "."
+		},
+		{
+			"name": "Backend (FastAPI)",
+			"path": "backend"
+		},
+		{
+			"name": "Frontend (React + Vite)",
+			"path": "frontend"
+		}
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+		"terminal.integrated.defaultProfile.windows": "PowerShell"
+	}
+}
